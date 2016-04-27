@@ -28,7 +28,7 @@
 		}
 	],
 	"require" : {
-		"php" : ">=5.4.0",
+		"php" : ">=5.5.0",
 		"monolog/monolog" : "1.10.*",
 		"rhumsaa/uuid" : "~2.8",
 		"psr/log" : "*",

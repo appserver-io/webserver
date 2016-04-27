@@ -255,7 +255,16 @@ class CoreModule implements HttpModuleInterface
                 $response->setStatusCode(304);
             } else {
                 // serve file by set body stream to file descriptor stream
-                $response->setBodyStream(fopen($scriptFilename, "r"));
+                $scriptStream = fopen($scriptFilename, "r");
+                if (!$scriptStream) {
+                    throw new ModuleException(sprintf("The requested URL %s was not found on this server.", parse_url($requestContext->getServerVar(ServerVars::X_REQUEST_URI), PHP_URL_PATH)), 404);
+                }
+                try {
+                    $response->copyBodyStream($scriptStream);
+                } finally {
+                    // Close the file even if exception is thrown
+                    fclose($scriptStream);
+                }
             }
 
             // set response state to be dispatched after this without calling other modules process

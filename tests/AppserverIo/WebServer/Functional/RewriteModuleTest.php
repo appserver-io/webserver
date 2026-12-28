@@ -42,7 +42,7 @@ use AppserverIo\Server\Dictionaries\ServerVars;
  * @link      https://github.com/appserver-io/webserver
  * @link      http://www.appserver.io/
  */
-class RewriteModuleTest extends \PHPUnit_Framework_TestCase
+class RewriteModuleTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -104,7 +104,7 @@ class RewriteModuleTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         // Get an instance of the module we can test with
         $this->rewriteModule = new RewriteModule();

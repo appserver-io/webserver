@@ -136,7 +136,7 @@ class AuthenticationModule implements HttpModuleInterface
                 try {
                     // pre init types by calling getter in init
                     $this->getAuthenticationInstance($uri, $params);
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     // log exception as warning to not end up with a server break
                     $systemLogger->warning($e->getMessage());
                 }
@@ -243,7 +243,7 @@ class AuthenticationModule implements HttpModuleInterface
                         // break out because everything is fine at this point
                         break;
 
-                    } catch (\Exception $e) {
+                    } catch (\Throwable $e) {
                         // log exception as warning to not end up with a 500 response which is not wanted here
                         $systemLogger->warning($e->getMessage());
                     }

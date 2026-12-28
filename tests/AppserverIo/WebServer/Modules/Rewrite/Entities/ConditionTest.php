@@ -35,7 +35,7 @@ use AppserverIo\WebServer\Modules\Rewrite\Dictionaries\RuleFlags;
  * @link      https://github.com/appserver-io/webserver
  * @link      http://www.appserver.io/
  */
-class ConditionTest extends \PHPUnit_Framework_TestCase
+class ConditionTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Tests the constructor

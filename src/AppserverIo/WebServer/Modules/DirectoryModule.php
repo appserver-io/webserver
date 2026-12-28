@@ -44,6 +44,27 @@ class DirectoryModule implements HttpModuleInterface
 {
 
     /**
+     * The directory index.
+     *
+     * @var mixed
+     */
+    protected $directoryIndex;
+
+    /**
+     * The request.
+     *
+     * @var mixed
+     */
+    protected $request;
+
+    /**
+     * The response.
+     *
+     * @var mixed
+     */
+    protected $response;
+
+    /**
      * Defines the module name
      *
      * @var string

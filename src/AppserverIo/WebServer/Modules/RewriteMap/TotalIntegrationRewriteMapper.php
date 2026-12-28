@@ -38,6 +38,13 @@ class TotalIntegrationRewriteMapper implements RewriteMapperInterface
 {
 
     /**
+     * The params.
+     *
+     * @var mixed
+     */
+    protected $params;
+
+    /**
      * Constructs the mapper
      *
      * @param array $params The array of params

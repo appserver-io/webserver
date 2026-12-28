@@ -123,13 +123,13 @@ class HttpConnectionHandler implements ConnectionHandlerInterface
      *
      * @return void
      */
-    public function init(ServerContextInterface $serverContext, array $params = null)
+    public function init(ServerContextInterface $serverContext, ?array $params = null)
     {
         // set server context
         $this->serverContext = $serverContext;
 
         // set params
-        $this->errorsPageTemplate = $params["errorsPageTemplate"];
+        $this->errorsPageTemplate = isset($params["errorsPageTemplate"]) ? $params["errorsPageTemplate"] : null;
 
         // init http request object
         $httpRequest = new HttpRequest();
@@ -450,10 +450,11 @@ class HttpConnectionHandler implements ConnectionHandlerInterface
             } catch (SocketServerException $e) {
                 // break the request processing
                 break;
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // set status code given by exception
                 // if 0 is comming set 500 by default
-                $response->setStatusCode($e->getCode() ? $e->getCode() : 500);
+                // other codes, e. g. those of a database, are no HTTP status codes
+                $response->setStatusCode(in_array($e->getCode(), range(100, 599), true) ? $e->getCode() : 500);
                 $this->renderErrorPage($e);
             }
 
@@ -520,11 +521,11 @@ class HttpConnectionHandler implements ConnectionHandlerInterface
     /**
      * Renders error page by given exception
      *
-     * @param \Exception $exception The exception object
+     * @param \Throwable $exception The exception object
      *
      * @return void
      */
-    public function renderErrorPage(\Exception $exception)
+    public function renderErrorPage(\Throwable $exception)
     {
         // get response ref to local var for template rendering
         $response = $this->getParser()->getResponse();

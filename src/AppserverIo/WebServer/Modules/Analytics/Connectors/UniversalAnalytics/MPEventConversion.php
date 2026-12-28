@@ -25,7 +25,7 @@ use AppserverIo\Server\Dictionaries\ServerVars;
 use AppserverIo\Server\Interfaces\RequestContextInterface;
 use AppserverIo\WebServer\Modules\Analytics\Connectors\ConnectorInterface;
 use AppserverIo\Psr\HttpMessage\RequestInterface;
-use Rhumsaa\Uuid\Uuid;
+use Ramsey\Uuid\Uuid;
 use AppserverIo\Psr\HttpMessage\ResponseInterface;
 use AppserverIo\Server\Interfaces\ServerContextInterface;
 use AppserverIo\Logger\LoggerUtils;

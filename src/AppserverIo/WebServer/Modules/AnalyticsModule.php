@@ -109,7 +109,7 @@ class AnalyticsModule implements HttpModuleInterface
         try {
             $this->serverContext = $serverContext;
             $this->analytics = $serverContext->getServerConfig()->getAnalytics();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Re-throw as a ModuleException
             throw new ModuleException($e);
         }
@@ -188,7 +188,7 @@ class AnalyticsModule implements HttpModuleInterface
                     }
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Re-throw as a ModuleException
             throw new ModuleException($e);
         }

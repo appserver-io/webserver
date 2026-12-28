@@ -225,7 +225,7 @@ class EnvironmentVariableModule implements HttpModuleInterface
             // Get the variables which came from our configuration. There might be more coming from preceding modules
             // which we will load within the process() method.
             $this->configuredVariables = $this->serverContext->getServerConfig()->getEnvironmentVariables();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Re-throw as a ModuleException
             throw new ModuleException($e);
         }
@@ -366,7 +366,7 @@ class EnvironmentVariableModule implements HttpModuleInterface
                     $requestContext->setEnvVar($varName, $value);
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Re-throw as a ModuleException
             throw new ModuleException($e);
         }

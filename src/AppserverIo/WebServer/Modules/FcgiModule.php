@@ -20,14 +20,12 @@
 
 namespace AppserverIo\WebServer\Modules;
 
-use React\Promise as promise;
 use React\EventLoop\LoopInterface;
 use Crunch\FastCGI\Client\Client;
 use Crunch\FastCGI\Protocol\RequestParameters;
 use Crunch\FastCGI\Client\Factory as FcgiClientFactory;
-use React\EventLoop\Factory as EventLoopFactory;
-use React\Dns\Resolver\Factory as DnsResolverFactory;
-use React\SocketClient\Connector as SocketConnector;
+use React\EventLoop\StreamSelectLoop;
+use React\Socket\Connector as SocketConnector;
 use AppserverIo\Psr\HttpMessage\Protocol;
 use AppserverIo\Psr\HttpMessage\RequestInterface;
 use AppserverIo\Psr\HttpMessage\ResponseInterface;
@@ -144,10 +142,13 @@ class FcgiModule implements HttpModuleInterface
             }
 
             // initialize the event loop
-            $loop = EventLoopFactory::create();
+            $loop = new StreamSelectLoop();
+
+            // the reason why the request failed, if so
+            $failure = null;
 
             // invoke the FastCGI request
-            $this->getFastCgiClient($requestContext, $loop)->done(function (Client $client) use ($request, $requestContext, $response) {
+            $this->getFastCgiClient($requestContext, $loop)->then(function (Client $client) use ($request, $requestContext, $response) {
                 // initialize the environment
                 $env = $this->prepareEnvironment($request, $requestContext);
 
@@ -179,17 +180,23 @@ class FcgiModule implements HttpModuleInterface
                     $response->setStatusCode($statusCode);
                 };
 
-                // finally send the FastCGI request
-                $x = $client->sendRequest($req)->then($responseHandler);
-
-                // close the FastCGI connection
-                promise\all([$x])->then(function () use ($client) {
+                // finally send the FastCGI request and close the FastCGI connection
+                return $client->sendRequest($req)->then($responseHandler)->finally(function () use ($client) {
                     $client->close();
                 });
+            })->catch(function (\Throwable $t) use (&$failure) {
+                $failure = $t;
             });
 
             // start the event loop
             $loop->run();
+
+            // query whether the request failed, the code of a socket error is not a HTTP status code
+            if ($failure instanceof ModuleException) {
+                throw $failure;
+            } elseif ($failure !== null) {
+                throw new ModuleException($failure->getMessage(), 500);
+            }
 
             // append the X-Powered-By header
             $response->addHeader(Protocol::HEADER_X_POWERED_BY, __CLASS__, true);
@@ -197,7 +204,7 @@ class FcgiModule implements HttpModuleInterface
             // set response state to be dispatched after this without calling other modules process
             $response->setState(HttpResponseStates::DISPATCH);
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // catch all exceptions
             throw new ModuleException($e->getMessage(), $e->getCode());
         }
@@ -387,12 +394,8 @@ class FcgiModule implements HttpModuleInterface
             }
         }
 
-        // initialize the socket connector with the DNS resolver
-        $dnsResolverFactory = new DnsResolverFactory();
-        $dns = $dnsResolverFactory->createCached($dnsServer, $loop);
-
-        // initialize the FastCGI factory with the connector
-        $connector = new SocketConnector($loop, $dns);
+        // initialize the FastCGI factory with the connector, the default means the DNS server of the system
+        $connector = new SocketConnector(array('dns' => $dnsServer === FcgiModule::DEFAULT_DNS_SERVER ? true : $dnsServer), $loop);
         $factory = new FcgiClientFactory($loop, $connector);
 
         // initialize the FastCGI client with the FastCGI server IP and port

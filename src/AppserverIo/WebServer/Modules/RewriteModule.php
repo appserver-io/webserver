@@ -177,7 +177,7 @@ class RewriteModule implements HttpModuleInterface
             // Get the rules as the array they are within the config
             // We might not even get anything, so prepare our rules accordingly
             $this->configuredRules = $this->serverContext->getServerConfig()->getRewrites();
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Re-throw as a ModuleException
             throw new ModuleException($e);
         }
@@ -262,7 +262,7 @@ class RewriteModule implements HttpModuleInterface
                     $volatileBackreferences = $rule->getTargetBackreferences();
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             // Re-throw as a ModuleException
             throw new ModuleException($e);
         }

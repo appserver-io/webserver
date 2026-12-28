@@ -61,6 +61,13 @@ class AutoIndexModule implements HttpModuleInterface
 {
 
     /**
+     * The request context.
+     *
+     * @var mixed
+     */
+    protected $requestContext;
+
+    /**
      * Defines the module name
      *
      * @var string

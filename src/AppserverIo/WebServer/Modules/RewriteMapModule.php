@@ -45,6 +45,27 @@ class RewriteMapModule implements HttpModuleInterface
 {
 
     /**
+     * The rewrite maps.
+     *
+     * @var mixed
+     */
+    protected $rewriteMaps;
+
+    /**
+     * The request.
+     *
+     * @var mixed
+     */
+    protected $request;
+
+    /**
+     * The response.
+     *
+     * @var mixed
+     */
+    protected $response;
+
+    /**
      * Defines the module name
      *
      * @var string

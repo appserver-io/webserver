@@ -47,6 +47,20 @@ class VirtualHostModule implements HttpModuleInterface
 {
 
     /**
+     * The request.
+     *
+     * @var mixed
+     */
+    protected $request;
+
+    /**
+     * The response.
+     *
+     * @var mixed
+     */
+    protected $response;
+
+    /**
      * Defines the module name
      *
      * @var string
@@ -103,7 +117,7 @@ class VirtualHostModule implements HttpModuleInterface
                 try {
                     // add to sni server certs configuration
                     $streamContext->addSniServerCert($virtualHostName, $realCertPath);
-                } catch (\Exception $e) {
+                } catch (\Throwable $e) {
                     // log exception message
                     $logger->error($e->getMessage());
                 }

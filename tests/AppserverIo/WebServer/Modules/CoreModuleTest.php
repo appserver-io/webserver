@@ -35,7 +35,7 @@ use AppserverIo\WebServer\Mock\MockRequestContext;
  * @link      https://github.com/appserver-io/webserver
  * @link      http://www.appserver.io/
  */
-class CoreModuleTest extends \PHPUnit_Framework_TestCase
+class CoreModuleTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -55,7 +55,7 @@ class CoreModuleTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         // set the document root
         $this->documentRoot = realpath(
@@ -74,7 +74,7 @@ class CoreModuleTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    protected function tearDown()
+    protected function tearDown(): void
     {
         $this->module = null;
     }
@@ -97,8 +97,8 @@ class CoreModuleTest extends \PHPUnit_Framework_TestCase
     public function processHookReactionDataProvider()
     {
         // create re-usable mock objects here
-        $request = $this->getMock('\AppserverIo\Psr\HttpMessage\RequestInterface');
-        $response = $this->getMock('\AppserverIo\Psr\HttpMessage\ResponseInterface');
+        $request = $this->getMockBuilder('\AppserverIo\Psr\HttpMessage\RequestInterface')->getMock();
+        $response = $this->getMockBuilder('\AppserverIo\Psr\HttpMessage\ResponseInterface')->getMock();
 
         return array(
             array($request, $response, ModuleHooks::REQUEST_PRE, false),
@@ -123,7 +123,7 @@ class CoreModuleTest extends \PHPUnit_Framework_TestCase
     public function testProcessHookReaction(RequestInterface $request, ResponseInterface $response, $hook, $shouldProcess)
     {
         // create the mock of the request context with the correct number of calls to "getServerVar". This way we can test for further processing after hook check
-        $requestContext = $this->getMock('\AppserverIo\Server\Interfaces\RequestContextInterface');
+        $requestContext = $this->getMockBuilder('\AppserverIo\Server\Interfaces\RequestContextInterface')->getMock();
         if ($shouldProcess) {
             $requestContext->expects($this->atLeast(1))
                 ->method('getServerVar')
@@ -165,10 +165,10 @@ class CoreModuleTest extends \PHPUnit_Framework_TestCase
     public function testPopulateRequestContextScriptFilename($requestUri, $isValidPath, $expectedScriptFilename = '')
     {
         // get a mock server context
-        $serverContext = $this->getMock('\AppserverIo\Server\Interfaces\ServerContextInterface');
+        $serverContext = $this->getMockBuilder('\AppserverIo\Server\Interfaces\ServerContextInterface')->getMock();
         $serverContext->expects($this->atLeast(1))
         ->method('getServerConfig')
-        ->will($this->returnValue($this->getMock('\AppserverIo\Server\Interfaces\ServerConfigurationInterface')));
+        ->will($this->returnValue($this->getMockBuilder('\AppserverIo\Server\Interfaces\ServerConfigurationInterface')->getMock()));
         $this->module->init($serverContext);
 
         // get a mock request context and prepare it with our request URI

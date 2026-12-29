@@ -220,9 +220,6 @@
                    "type" : "\\AppserverIo\\WebServer\\Modules\\CoreModule"
                 },
                 { 
-                   "type" : "\\AppserverIo\\WebServer\\Modules\\PhpModule"
-                },
-                { 
                    "type" : "\\AppserverIo\\WebServer\\Modules\\FcgiModule"
                 },
                 { 
@@ -261,7 +258,7 @@
             "errorsPageTemplatePath": "resources/templates/www/error.phtml",
             "welcomeTemplatePath": "resources/templates/www/welcome.phtml",
             "autoIndexTemplatePath": "resources/templates/www/auto_index.phtml",
-            "certPath": "etc/phpwebserver.pem",
+            "certPath": "etc/webserver.pem",
             "passphrase": "passphrase",
             "cryptoMethod": "STREAM_CRYPTO_METHOD_TLSv1_0_SERVER | STREAM_CRYPTO_METHOD_TLSv1_1_SERVER | STREAM_CRYPTO_METHOD_TLSv1_2_SERVER",
             "peerName": "",
@@ -437,9 +434,6 @@
                 },
                 { 
                    "type" : "\\AppserverIo\\WebServer\\Modules\\CoreModule"
-                },
-                { 
-                   "type" : "\\AppserverIo\\WebServer\\Modules\\PhpModule"
                 },
                 { 
                    "type" : "\\AppserverIo\\WebServer\\Modules\\FcgiModule"

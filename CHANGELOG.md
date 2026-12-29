@@ -1,3 +1,18 @@
+# Version 6.0.0
+
+## Bugfixes
+
+* Only codes of exceptions, that are HTTP status codes, become the status of a response
+* Fix the path to the certificate in the example etc/webserver.json
+
+## Features
+
+* Compatibility with PHP 8 (requires at least 8.2)
+* Handle \Throwable instead of \Exception only
+* Declare all properties
+* Switch from rhumsaa/uuid to ramsey/uuid 4
+* Switch unit tests to PHPUnit 10.5
+
 # Version 5.1.5
 
 ## Bugfixes

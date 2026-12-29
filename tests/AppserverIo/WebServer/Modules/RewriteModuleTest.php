@@ -43,7 +43,7 @@ use AppserverIo\Server\Dictionaries\ModuleHooks;
  * @link      https://github.com/appserver-io/webserver
  * @link      http://www.appserver.io/
  */
-class RewriteModuleTest extends \PHPUnit_Framework_TestCase
+class RewriteModuleTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -58,7 +58,7 @@ class RewriteModuleTest extends \PHPUnit_Framework_TestCase
      *
      * @return void
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->documentRoot = realpath(
             __DIR__ .
@@ -77,7 +77,7 @@ class RewriteModuleTest extends \PHPUnit_Framework_TestCase
     public function testInitWithException()
     {
         // We should get a \AppserverIo\Server\Exceptions\ModuleException
-        $this->setExpectedException('\AppserverIo\Server\Exceptions\ModuleException');
+        $this->expectException('\AppserverIo\Server\Exceptions\ModuleException');
 
         // Get the objects we need
         $rewriteModule = new RewriteModule();
@@ -166,7 +166,7 @@ class RewriteModuleTest extends \PHPUnit_Framework_TestCase
     public function testProcessWithException()
     {
         // We should get a \AppserverIo\Server\Exceptions\ModuleException
-        $this->setExpectedException('\AppserverIo\Server\Exceptions\ModuleException');
+        $this->expectException('\AppserverIo\Server\Exceptions\ModuleException');
 
         // Get the objects we need
         $rewriteModule = new RewriteModule();

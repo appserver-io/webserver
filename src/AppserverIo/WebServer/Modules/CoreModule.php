@@ -46,6 +46,13 @@ class CoreModule implements HttpModuleInterface
 {
 
     /**
+     * The requested filename.
+     *
+     * @var mixed
+     */
+    protected $requestedFilename;
+
+    /**
      * Defines the module name.
      *
      * @var string MODULE_NAME

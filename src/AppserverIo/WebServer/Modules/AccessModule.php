@@ -44,6 +44,20 @@ class AccessModule implements HttpModuleInterface
 {
 
     /**
+     * The request.
+     *
+     * @var mixed
+     */
+    protected $request;
+
+    /**
+     * The response.
+     *
+     * @var mixed
+     */
+    protected $response;
+
+    /**
      * Defines the module name
      *
      * @var string

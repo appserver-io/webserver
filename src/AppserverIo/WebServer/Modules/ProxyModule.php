@@ -46,6 +46,13 @@ use AppserverIo\Server\Interfaces\ServerContextInterface;
  */
 class ProxyModule implements HttpModuleInterface
 {
+
+    /**
+     * The server context.
+     *
+     * @var mixed
+     */
+    protected $serverContext;
     /**
      * Defines the module's name
      *

@@ -31,19 +31,19 @@
         }
     ],
     "require": {
-        "php": ">=5.4.0",
-        "rhumsaa/uuid": "~2.8",
+        "php": ">=8.2",
+        "ramsey/uuid": "^4.7",
         "psr/log": "*",
-        "appserver-io/fastcgi": "~2.0",
-        "appserver-io/http": "~2.0",
-        "appserver-io/logger": "~2.0",
-        "appserver-io/server": "~10.0",
-        "appserver-io/concurrency": "~0.1",
-        "appserver-io-psr/socket": "~1.0",
-        "appserver-io-psr/http-message": "~1.0"
+        "appserver-io/fastcgi": "^3.0",
+        "appserver-io/http": "^3.0",
+        "appserver-io/logger": "^3.0",
+        "appserver-io/server": "^11.0",
+        "appserver-io/concurrency": "^0.4",
+        "appserver-io-psr/socket": "^2.0",
+        "appserver-io-psr/http-message": "^2.0"
     },
     "require-dev": {
-        "appserver-io/build": "~1.0"
+        "phpunit/phpunit": "^10.5"
     },
     "bin": [
         "bin/webserver"

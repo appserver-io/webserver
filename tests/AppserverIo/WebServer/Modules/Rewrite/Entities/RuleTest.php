@@ -36,7 +36,7 @@ use AppserverIo\Server\Dictionaries\ServerVars;
  * @link      https://github.com/appserver-io/webserver
  * @link      http://www.appserver.io/
  */
-class RuleTest extends \PHPUnit_Framework_TestCase
+class RuleTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * Test for the getConditionString() method

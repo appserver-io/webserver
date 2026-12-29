@@ -1,0 +1,8 @@
+name: tests
+on:
+  push: { branches: [master] }
+  pull_request:
+  workflow_dispatch:
+jobs:
+  php:
+    uses: appserver-io/build/.github/workflows/php.yml@master

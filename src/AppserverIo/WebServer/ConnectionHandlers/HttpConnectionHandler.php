@@ -576,7 +576,10 @@ class HttpConnectionHandler implements ConnectionHandlerInterface
         $connection->write($response->getStatusLine() . $response->getHeaderString());
         // stream response to client connection
         while ($readContent = fread($inputStream, 4096)) {
-            $connection->write($readContent);
+            // stop if the client is gone, a streamed response could go on for a long time
+            if ($connection->write($readContent) === false) {
+                break;
+            }
         }
     }
 

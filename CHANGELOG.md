@@ -1,3 +1,13 @@
+# Version 6.0.1
+
+## Bugfixes
+
+* Stop sending the response if the client has closed the connection
+
+## Features
+
+* None
+
 # Version 6.0.0
 
 ## Bugfixes

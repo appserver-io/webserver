@@ -2,7 +2,7 @@
 
 ## Bugfixes
 
-* Stop sending the response if the client has closed the connection
+* Stop sending the response if the client has closed the connection, with and without TLS
 
 ## Features
 

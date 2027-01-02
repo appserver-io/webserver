@@ -79,4 +79,28 @@ class HttpConnectionHandlerTest extends \PHPUnit\Framework\TestCase
         $connection->expects($this->exactly(2))->method('write')->willReturnOnConsecutiveCalls(100, false);
         $this->send($connection);
     }
+
+    /**
+     * Tests that a write of nothing stops the body too, that is what a closed TLS connection reports.
+     *
+     * @return void
+     */
+    public function testSendResponseStopsIfNothingCanBeWritten()
+    {
+        $connection = $this->createMock(SocketInterface::class);
+        $connection->expects($this->exactly(2))->method('write')->willReturnOnConsecutiveCalls(100, 0);
+        $this->send($connection);
+    }
+
+    /**
+     * Tests that the body is not read, if already the headers can not be written.
+     *
+     * @return void
+     */
+    public function testSendResponseStopsIfTheHeadersCanNotBeWritten()
+    {
+        $connection = $this->createMock(SocketInterface::class);
+        $connection->expects($this->once())->method('write')->willReturn(0);
+        $this->send($connection);
+    }
 }

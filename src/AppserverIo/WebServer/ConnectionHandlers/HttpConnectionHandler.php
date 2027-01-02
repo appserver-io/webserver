@@ -573,10 +573,17 @@ class HttpConnectionHandler implements ConnectionHandlerInterface
         // try to rewind stream
         @rewind($inputStream);
         // write response status-line + headers
-        $connection->write($response->getStatusLine() . $response->getHeaderString());
+        // A write to a connection, that the client has closed, returns false, or 0 with TLS. The connection blocks, so a
+        // slow client does not lead to either of them.
+        if (!$connection->write($response->getStatusLine() . $response->getHeaderString())) {
+            return;
+        }
         // stream response to client connection
         while ($readContent = fread($inputStream, 4096)) {
-            $connection->write($readContent);
+            // stop if the client is gone, a streamed response could go on for a long time
+            if (!$connection->write($readContent)) {
+                break;
+            }
         }
     }
 
